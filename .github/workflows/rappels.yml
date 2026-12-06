@@ -1,0 +1,73 @@
+name: Rappels MON ASCENSION
+
+on:
+  schedule:
+    # Horaires hiver et été, heure de Paris
+    - cron: "30 4 * * *"
+    - cron: "30 5 * * *"
+    - cron: "0 10 * * *"
+    - cron: "0 11 * * *"
+    - cron: "30 14 * * *"
+    - cron: "30 15 * * *"
+    - cron: "0 16 * * *"
+    - cron: "0 17 * * *"
+    - cron: "30 17 * * *"
+    - cron: "30 18 * * *"
+    - cron: "30 19 * * *"
+    - cron: "30 20 * * *"
+
+  workflow_dispatch:
+
+jobs:
+  send-reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Envoyer le rappel
+        env:
+          APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
+          API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+
+          now = datetime.now(ZoneInfo("Europe/Paris"))
+          minutes = now.hour * 60 + now.minute
+
+          reminders = {
+              390: ("MON ASCENSION 🔥", "Une nouvelle journée pour avancer. Fais ton premier objectif !"),
+              720: ("MON ASCENSION 🔥", "Petit rappel : garde le rythme de ta journée."),
+              990: ("MON ASCENSION 🔥", "C'est le moment de reprendre tes objectifs."),
+              1080: ("MON ASCENSION 🔥", "Continue, chaque effort compte."),
+              1170: ("MON ASCENSION 🔥", "Pense à avancer sur tes objectifs du jour."),
+              1230: ("MON ASCENSION 🔥", "Ta régularité construit tes résultats."),
+              1290: ("MON ASCENSION 🔥", "Dernière ligne droite pour tes objectifs.")
+          }
+
+          target = min(reminders, key=lambda x: abs(x - minutes))
+          if abs(target - minutes) > 15:
+              print("Aucun rappel prévu à cette heure.")
+              raise SystemExit(0)
+
+          title, message = reminders[target]
+          payload = {
+              "app_id": os.environ["APP_ID"],
+              "included_segments": ["Subscribed Users"],
+              "headings": {"fr": title},
+              "contents": {"fr": message}
+          }
+
+          req = urllib.request.Request(
+              "https://api.onesignal.com/notifications",
+              data=json.dumps(payload).encode(),
+              headers={
+                  "Authorization": "Key " + os.environ["API_KEY"],
+                  "Content-Type": "application/json"
+              },
+              method="POST"
+          )
+
+          with urllib.request.urlopen(req) as response:
+              print(response.read().decode())
+          PY
