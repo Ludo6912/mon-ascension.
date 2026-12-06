@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <title>MON ASCENSION</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow">TON ÉVOLUTION COMMENCE ICI</p>
+        <h1>MON <span>ASCENSION</span></h1>
+        <p class="subtitle" id="today"></p>
+      </div>
+      <div class="top-flame">🔥</div>
+    </header>
+
+    <section class="streak-card">
+      <p class="section-label">SÉRIE ACTUELLE</p>
+      <div class="streak-line">
+        <span class="big-flame">🔥</span>
+        <strong id="streak">0</strong>
+        <span class="days-label">jours</span>
+      </div>
+      <p class="muted" id="streak-message">Ta prochaine flamme commence aujourd'hui.</p>
+      <div class="record-line">
+        <span>🏆 Record personnel</span>
+        <strong id="best-streak">0 jours</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">AUJOURD'HUI</p>
+          <h2>Mes objectifs</h2>
+        </div>
+        <span class="counter" id="counter">0 / 0</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="daily-progress"></div>
+      </div>
+
+      <div id="objectives-list" class="objectives-list"></div>
+
+      <form id="objective-form" class="add-form">
+        <input id="objective-input" type="text" maxlength="60"
+          placeholder="Ajouter un objectif..." autocomplete="off" required>
+        <button type="submit" class="add-button">+</button>
+      </form>
+      <p class="hint">Tes objectifs reviennent automatiquement chaque jour.</p>
+      <p id="day-status" class="day-status"></p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">TON CAP</p>
+          <h2>Objectif personnel</h2>
+        </div>
+        <span>🎯</span>
+      </div>
+      <p class="muted">Fixe-toi une série à atteindre.</p>
+      <div class="goal-row">
+        <input id="target-input" type="number" min="1" max="99999"
+          placeholder="Ex. 30">
+        <span>jours</span>
+        <button id="save-target" class="small-button">Valider</button>
+      </div>
+      <p id="target-message" class="hint"></p>
+    </section>
+
+    <section class="panel">
+      <p class="section-label">TES RÉSULTATS</p>
+      <h2>Mes statistiques</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <strong id="total-days">0</strong>
+          <span>Jours validés</span>
+        </div>
+        <div class="stat-box">
+          <strong id="best-display">0</strong>
+          <span>Meilleur record</span>
+        </div>
+        <div class="stat-box">
+          <strong id="success-rate">0%</strong>
+          <span>Réussite</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <p class="section-label">RÉGULARITÉ</p>
+      <h2>Cette semaine</h2>
+      <div class="week-chart" id="week-chart"></div>
+      <p class="muted" id="week-summary"></p>
+    </section>
+
+    <section class="panel">
+      <p class="section-label">TON PARCOURS</p>
+      <h2>Historique récent</h2>
+      <div id="history-list" class="history-list"></div>
+    </section>
+
+    <footer>UN JOUR À LA FOIS. CONTINUE DE MONTER. 🔥</footer>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
