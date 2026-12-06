@@ -46,7 +46,7 @@ jobs:
           }
 
           target = min(reminders, key=lambda x: abs(x - minutes))
-          if abs(target - minutes) > 15:
+          if abs(target - minutes) > 45:
               print("Aucun rappel prévu à cette heure.")
               raise SystemExit(0)
 
