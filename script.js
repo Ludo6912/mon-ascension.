@@ -392,3 +392,15 @@ document.addEventListener("visibilitychange", () => {
 });
 
 window.addEventListener("focus", checkNewDay);
+
+const notificationButton = document.getElementById("enable-notifications");
+
+if (notificationButton) {
+  notificationButton.addEventListener("click", () => {
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+
+    OneSignalDeferred.push(async function (OneSignal) {
+      await OneSignal.Slidedown.promptPush();
+    });
+  });
+}
