@@ -46,7 +46,7 @@ jobs:
               1290: ("MON ASCENSION 🔥", "Dernière ligne droite pour tes objectifs.")
           }
 
-                    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+          if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
               title = "MON ASCENSION 🔥"
               message = "Test réussi ! Tes rappels fonctionnent."
           else:
