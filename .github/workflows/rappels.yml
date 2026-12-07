@@ -66,8 +66,8 @@ jobs:
           payload = {
               "app_id": os.environ["APP_ID"],
               "include_subscription_ids": [os.environ["SUBSCRIPTION_ID"]],
-              "headings": {"fr": title},
-              "contents": {"fr": message}
+              "headings": {"en": title},
+              "contents": {"en": message}
           }
 
           req = urllib.request.Request(
