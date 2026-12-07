@@ -29,7 +29,7 @@ jobs:
           SUBSCRIPTION_ID: ${{ secrets.ONESIGNAL_SUBSCRIPTION_ID }}
         run: |
           python3 - <<'PY'
-          import os, json, urllib.request
+          import os, json, urllib.request, urllib.error
           from datetime import datetime
           from zoneinfo import ZoneInfo
 
@@ -73,6 +73,10 @@ jobs:
               method="POST"
           )
 
-          with urllib.request.urlopen(req) as response:
-              print(response.read().decode())
+          try:
+              with urllib.request.urlopen(req) as response:
+                  print(response.read().decode())
+          except urllib.error.HTTPError as e:
+              print(e.read().decode())
+              raise
           PY
